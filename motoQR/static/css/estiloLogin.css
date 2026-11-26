@@ -1,0 +1,144 @@
+/* estiloLogin.css */
+
+/* Reseteo básico para asegurar consistencia sin Bootstrap */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.fondoPantalla {
+    /* Fondo principal con el tono más oscuro de la paleta */
+    background-color: #080616;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.tarjetaLogin {
+    /* Tarjeta con índigo oscuro para alto contraste sobre el fondo */
+    background-color: #1a1953;
+    border: 1px solid #162e93;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(8, 6, 22, 0.55);
+    max-width: 480px;
+    width: 100%;
+    padding: 3rem;
+}
+
+.cabeceraLogin {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Título principal en azul eléctrico para destacar el encabezado */
+.tituloLogin {
+    color: #2f2fe4;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.subtituloLogin {
+    color: #ffffff;
+    opacity: 0.85;
+    font-size: 0.95rem;
+}
+
+.grupoFormulario {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Etiquetas alineadas con el tono azul cobalto de la paleta */
+.etiquetaFormulario {
+    flex: 0 0 33.3333%;
+    text-align: right;
+    padding-right: 1rem;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.contenedorEntrada {
+    flex: 1;
+}
+
+/* Campo de entrada con borde azul cobalto y texto claro legible */
+.campoEntrada {
+    width: 100%;
+    background-color: #080616;
+    border: 1px solid #162e93;
+    border-radius: 0.375rem;
+    color: #ffffff;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.campoEntrada:focus {
+    border-color: #2f2fe4;
+    box-shadow: 0 0 0 0.25rem rgba(47, 47, 228, 0.3);
+    outline: none;
+}
+
+.botonPrimario {
+    width: 100%;
+    background-color: #2f2fe4;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    margin-bottom: 1.5rem;
+}
+
+/* Efecto hover del botón usando el azul cobalto */
+.botonPrimario:hover {
+    background-color: #162e93;
+    transform: translateY(-2px);
+}
+
+.pieContenedor {
+    text-align: center;
+}
+
+.enlaceOlvido {
+    color: #ffffff;
+    opacity: 0.85;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.enlaceOlvido:hover {
+    color: #2f2fe4;
+    opacity: 1;
+    text-decoration: underline;
+}
+
+/* Responsivo para pantallas muy pequeñas (móviles) */
+@media (max-width: 576px) {
+    .tarjetaLogin {
+        padding: 2rem;
+    }
+
+    .grupoFormulario {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .etiquetaFormulario {
+        flex: none;
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+}

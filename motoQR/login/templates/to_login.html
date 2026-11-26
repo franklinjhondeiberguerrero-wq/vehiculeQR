@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inicio de Sesión</title>
+    <link rel="stylesheet" href="{% static 'css/estiloLogin.css' %}">
+</head>
+<body class="fondoPantalla">
+    <div class="tarjetaLogin">
+        <div class="cabeceraLogin">
+            <h2 class="tituloLogin">Inicio de Sesión</h2>
+            <p class="subtituloLogin">Ingresa tus credenciales para continuar</p>
+        </div>
+
+        {% if formLogin.non_field_errors %}
+            <div class="erroresGenerales" role="alert">{{ formLogin.non_field_errors.0 }}</div>
+        {% endif %}
+
+        <form method="POST" action="" novalidate>
+            {% csrf_token %}
+
+            <!-- Campos del formulario -->
+            {% for campo in formLogin %}
+                <div class="grupoFormulario">
+                    <label for="{{ campo.id_for_label }}" class="etiquetaFormulario">{{ campo.label }}</label>
+                    <div class="contenedorEntrada">
+                        {{ campo }}
+                        {% if campo.errors %}
+                            <small class="errorCampo" role="alert">{{ campo.errors.0 }}</small>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="botonPrimario">Iniciar Sesión</button>
+        </form>
+    </div>
+</body>
+</html>

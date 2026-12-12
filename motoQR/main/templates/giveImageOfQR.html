@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      width: 280px;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  {% if qrImg %}
+    <img src="{{ qrImg }}" alt="QR Code">
+  {% else %}
+    <p>No QR code available.</p>
+  {% endif %}
+</body>
+</html>

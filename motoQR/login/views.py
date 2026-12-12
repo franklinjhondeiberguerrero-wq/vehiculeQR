@@ -30,7 +30,7 @@ def index(request):
                 if usuario.usuario == usuarioIngresado.strip():
                     if usuario.contrasena == contrasenaIngresada.strip():
                         return redirect(
-                            "main:main", nickname=usuario.usuario
+                            "main:main"#, nickname=usuario.usuario
                         )
         # Si el formulario no es valido, osea no cumple los requisitos
         # se recarga la pagina

@@ -1,14 +1,16 @@
 from django.shortcuts import render, redirect, HttpResponse
-# Internal
-from .models import qrs, fichasDeVehiculos
+
 # External
 import base64
 from io import BytesIO
 import qrcode
 from cryptography.fernet import Fernet
+from rest_framework import viewsets
 
+# Internal
+from .serializer import fichaDeVehiculosSerializer
+from .models import qrs, fichasDeVehiculos
 from motoQR.settings import ALLOWED_HOSTS
-
 
 def main(request, nickname=None):
     if request.method == "GET":
@@ -81,6 +83,15 @@ def consultQr(request, hashOfQr=None):
     
         return redirect('main:main')
     return redirect('main:main')
+
+class fichasDeVehiculosView(viewsets.ModelViewSet):
+    # Se declara la clase del serealizador
+    # que manejara la api
+    serializer_class = fichaDeVehiculosSerializer
+    # Se define el queryset por defecto 
+    queryset = fichasDeVehiculos.objects.all()
+    
+    
     
 '''
 def createCard(request):

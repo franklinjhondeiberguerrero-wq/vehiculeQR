@@ -23,14 +23,13 @@ class fichasDeVehiculos(models.Model):
     qrRelacionado = models.ForeignKey(qrs, on_delete=models.CASCADE, editable=True, default=None)
     fechaDeGuardado = models.DateTimeField(auto_now_add=True)
     marca = models.CharField(max_length=256, null=False, )
-    ano = models.CharField(max_length=256)
-    pais = models.CharField(max_length=256, unique=True)
-    estado = models.CharField(max_length=256, unique=True)
+    ano = models.CharField(max_length=256, null=False)
+    pais = models.CharField(max_length=256, null=False)
+    estado = models.CharField(max_length=256, null=False)
     numeroDePlaca = models.CharField(max_length=256, unique=True)
-    kilometrajeInicialEnSistema = models.DateTimeField()
     # Editable
-    kilometrajeActual = models.CharField(max_length=256, null=False, )
+    kilometrajeActual = models.CharField(max_length=256, )
     trabajadoEnLocal = models.CharField(max_length=256, default="Inversiones J&R")
 
     def __str__(self):
-        return f"Marca: {self.qrRelacionado} (Tipo: {self.fechaCreado})"
+        return f"Marca: {self.qrRelacionado} (Tipo: {self.fechaDeGuardado})"
